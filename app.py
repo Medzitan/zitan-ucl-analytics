@@ -4,9 +4,7 @@ import math
 import io
 import requests
 import time
-FOOTBALL_DATA_TOKEN =
-st.secrets["FOOTBALL_DATA_TOKEN"]
-
+FOOTBALL_DATA_TOKEN = st.secrets["FOOTBALL_DATA_TOKEN"]
 # ================= إعدادات الصفحة =================
 st.set_page_config(
     page_title="⚽ UCL PRO - Zitan Analytics",
