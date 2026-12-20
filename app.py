@@ -7,7 +7,7 @@ import time
 FOOTBALL_DATA_TOKEN = st.secrets["FOOTBALL_DATA_TOKEN"]
 # ================= إعدادات الصفحة =================
 st.set_page_config(
-    page_title="⚽ UCL PRO - Zitan Analytics",
+    page_title="⚽ UCL PRO - ZitanoV Analytics",
     page_icon="⭐",
     layout="wide",
     initial_sidebar_state="collapsed"
