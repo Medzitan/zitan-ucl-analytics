@@ -604,7 +604,16 @@ st.markdown(f"""
 # ================= جدول التوقعات المزين =================
 st.markdown('<div class="section-header">🎯 4. التوقعات الاحترافية الكاملة</div>', unsafe_allow_html=True)
 
-if not res.empty:
+ADMIN_PASSWORD = "ZITANKING"
+with st.sidebar:
+    st.markdown("### 🔐 دخول الإحصائيات الخاصة")
+    admin_pass = st.text_input("كلمة السر:", type="password")
+    is_admin = (admin_pass == ADMIN_PASSWORD)
+    if is_admin:
+        st.success("✅ مرحبا أيها المدير!")
+    else:
+        st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
+if not res.empty and is_admin:
     cols_to_show = [
         "الدوري", "الفريق_1", "الفريق_2", "التوقع", "النتيجة الدقيقة",
         "أفضل 3 نتائج", "+1.5 هدف", "+2.5 هدف", "يسجلان",
