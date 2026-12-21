@@ -6,23 +6,21 @@ import requests
 import time
 FOOTBALL_DATA_TOKEN = st.secrets["FOOTBALL_DATA_TOKEN"]
 # ================= إعدادات الصفحة =================
-ADMIN_PASSWORD = "ZITANKING"
-
-with st.sidebar:
-    st.markdown("### 🔐 دخول الإحصائيات الخاصة")
-    admin_pass = st.text_input("كلمة السر:", type="password")
-    is_admin = (admin_pass == ADMIN_PASSWORD)
-    if is_admin:
-        st.success("✅ مرحبا أيها المدير!")
-    else:
-        st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
 st.set_page_config(
     page_title="⚽ UCL PRO - ZitanoV Analytics",
     page_icon="⭐",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
-
+ADMIN_PASSWORD = "ZITANKING"
+with st.sidebar:
+    st.markdown("### 🔐 دخول الإحصائيات الخاصة")
+    admin_pass = st.text_input("كلمة السر:", type="password", key="admin_pass_input")
+    is_admin = (admin_pass == ADMIN_PASSWORD)
+    if is_admin:
+        st.success("✅ مرحبا أيها المدير!")
+    else:
+        st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
 # ================= CSS تصميم دوري أبطال أوروبا =================
 st.markdown("""
 <style>
