@@ -600,7 +600,12 @@ st.markdown(f"""
         <div class="kpi-label">🥅 مجموع الأهداف المتوقعة</div>
         <div class="kpi-value">{total_goals:.1f}</div>
     </div>
-    <div class="kpi-card kpi-silver
+    <div class="kpi-card kpi-silver">
+        <div class="kpi-label">📈 متوسط الأهداف / مباراة</div>
+        <div class="kpi-value">{avg_goals:.2f}</div>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
     # ================= 11) جدول التوقعات (محمي بكلمة السر) =================
 st.markdown('<div class="section-header">🎯 4. التوقعات الاحترافية الكاملة</div>', unsafe_allow_html=True)
