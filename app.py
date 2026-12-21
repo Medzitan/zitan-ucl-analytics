@@ -605,3 +605,52 @@ if not res.empty and is_admin:
         "الدوري", "الفريق_1", "الفريق_2", "التوقع", "النتيجة الدقيقة",
         "أفضل 3 نتائج", "+1.5 هدف", "+2.5 هدف", "يسجلان",
         "ركنيات
+ "ركنيات",
+        "ركنيات +9.5",
+        "كروت",
+        "كروت +3.5",
+        "تسديدات",
+        "تسديدات +9.5"
+    ]
+
+    html = '<div class="ucl-table-wrap"><table class="ucl-table"><thead><tr>'
+    for c in cols_to_show:
+        if c in res.columns:
+            html += f"<th>{c}</th>"
+    html += "</tr></thead><tbody>"
+
+    for _, r in res.iterrows():
+        html += "<tr>"
+        for c in cols_to_show:
+            if c in res.columns:
+                val = r[c]
+                cls = ""
+                if c == "التوقع":
+                    cls = "badge-win" if "فوز" in str(val) else "badge-draw"
+                elif c == "النتيجة الدقيقة":
+                    cls = "badge-score"
+                html += f'<td class="{cls}">{val}</td>'
+        html += "</tr>"
+    html += "</tbody></table></div>"
+    st.markdown(html, unsafe_allow_html=True)
+
+    buffer = io.BytesIO()
+    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+        res.to_excel(writer, index=False, sheet_name="التوقعات")
+
+    st.download_button(
+        label="⬇️ تحميل جميع النتائج (Excel)",
+        data=buffer.getvalue(),
+        file_name="توقعات_Zitan_UCL.xlsx",
+        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        use_container_width=True
+    )
+
+elif not res.empty and not is_admin:
+    st.warning("🔒 الإحصائيات الكاملة متاحة فقط للمدير. أدخل كلمة السر من الشريط الجانبي.")
+
+st.markdown("""
+<div class="footer-pro">
+    ⭐ ZITAN UCL ANALYTICS | محرك التحليل الإحصائي Poisson Distribution | جميع الحقوق محفوظة
+</div>
+""", unsafe_allow_html=True)
