@@ -648,8 +648,4 @@ if not res.empty and is_admin:
 elif not res.empty and not is_admin:
     st.warning("🔒 الإحصائيات الكاملة متاحة فقط للمدير. أدخل كلمة السر من الشريط الجانبي.")
 
-st.markdown("""
-<div class="footer-pro">
-     ZITAN UCL ANALYTICS | محرك التحليل الإحصائي Poisson Distribution | جميع الحقوق محفوظة
-</div>
-""", unsafe_allow_html=True)
+st.markdown("<div class='footer-pro'>ZITAN UCL ANALYTICS | محرك التحليل الإحصائي Poisson Distribution</div>", unsafe_allow_html=True)
