@@ -650,6 +650,6 @@ elif not res.empty and not is_admin:
 
 st.markdown("""
 <div class="footer-pro">
-    ⭐ ZITAN UCL ANALYTICS | محرك التحليل الإحصائي Poisson Distribution | جميع الحقوق محفوظة
+     ZITAN UCL ANALYTICS | محرك التحليل الإحصائي Poisson Distribution | جميع الحقوق محفوظة
 </div>
 """, unsafe_allow_html=True)
