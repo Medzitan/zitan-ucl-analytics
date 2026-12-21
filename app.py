@@ -4,15 +4,22 @@ import math
 import io
 import requests
 import time
-FOOTBALL_DATA_TOKEN = st.secrets["FOOTBALL_DATA_TOKEN"]
-# ================= إعدادات الصفحة =================
+
+# ================= 1) إعدادات الصفحة (أول أمر) =================
 st.set_page_config(
-    page_title="⚽ UCL PRO - ZitanoV Analytics",
+    page_title="⚽ UCL PRO - Zitanov Analytics",
     page_icon="⭐",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
+
+# قراءة المفتاح من إعدادات الموقع
+FOOTBALL_DATA_TOKEN = st.secrets["FOOTBALL_DATA_TOKEN"]
+
+# كلمة سر الإحصائيات الخاصة
 ADMIN_PASSWORD = "ZITANKING"
+
+# ================= 2) الشريط الجانبي (Login) =================
 with st.sidebar:
     st.markdown("### 🔐 دخول الإحصائيات الخاصة")
     admin_pass = st.text_input("كلمة السر:", type="password", key="admin_pass_input")
@@ -21,7 +28,8 @@ with st.sidebar:
         st.success("✅ مرحبا أيها المدير!")
     else:
         st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
-# ================= CSS تصميم دوري أبطال أوروبا =================
+
+# ================= 3) تصميم CSS =================
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
@@ -29,11 +37,10 @@ st.markdown("""
 html, body {
     font-family: 'Cairo', sans-serif !important;
 }
-.stApp {
-    direction: rtl;
-}
 
 .stApp {
+    direction: rtl;
+    overflow-x: hidden;
     background:
         radial-gradient(circle at 15% 10%, rgba(0, 210, 255, 0.16), transparent 35%),
         radial-gradient(circle at 85% 15%, rgba(124, 58, 237, 0.18), transparent 35%),
@@ -42,10 +49,13 @@ html, body {
     color: #f1f5f9;
 }
 
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #040b1c; }
+::-webkit-scrollbar-thumb { background: #00d2ff; border-radius: 4px; }
+
 #MainMenu, footer {visibility: hidden;}
 header, [data-testid="stHeader"] {background: transparent !important;}
 
-/* رأس الصفحة */
 .ucl-banner {
     background: linear-gradient(135deg, rgba(0,210,255,0.18) 0%, rgba(10,26,56,0.95) 45%, rgba(124,58,237,0.22) 100%);
     border: 1px solid rgba(0, 210, 255, 0.35);
@@ -83,7 +93,6 @@ header, [data-testid="stHeader"] {background: transparent !important;}
     font-weight: 600;
 }
 
-/* عناوين الأقسام */
 .section-header {
     background: linear-gradient(90deg, rgba(10,26,56,0.95), rgba(4,11,28,0.5));
     border-right: 5px solid #00d2ff;
@@ -97,7 +106,6 @@ header, [data-testid="stHeader"] {background: transparent !important;}
     box-shadow: 0 6px 18px rgba(0,0,0,0.3);
 }
 
-/* بطاقات KPI */
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -135,7 +143,6 @@ header, [data-testid="stHeader"] {background: transparent !important;}
 .kpi-gold .kpi-value { color: #fbbf24; }
 .kpi-silver .kpi-value { color: #e2e8f0; }
 
-/* الأزرار */
 .stButton > button {
     background: linear-gradient(135deg, #0284c7 0%, #00d2ff 50%, #7c3aed 100%) !important;
     color: #ffffff !important;
@@ -151,7 +158,6 @@ header, [data-testid="stHeader"] {background: transparent !important;}
     box-shadow: 0 12px 28px rgba(0, 210, 255, 0.55) !important;
 }
 
-/* زر التحميل */
 [data-testid="stDownloadButton"] button {
     background: linear-gradient(135deg, #d97706 0%, #fbbf24 50%, #fde68a 100%) !important;
     color: #040b1c !important;
@@ -167,7 +173,6 @@ header, [data-testid="stHeader"] {background: transparent !important;}
     font-weight: 900 !important;
 }
 
-/* حدود جداول Streamlit */
 [data-testid="stDataFrame"], [data-testid="stDataEditor"] {
     border-radius: 16px !important;
     overflow: hidden !important;
@@ -175,7 +180,6 @@ header, [data-testid="stHeader"] {background: transparent !important;}
     box-shadow: 0 10px 28px rgba(0,0,0,0.45) !important;
 }
 
-/* جدول التوقعات المزين HTML */
 .ucl-table-wrap {
     overflow-x: auto;
     border-radius: 16px;
@@ -229,7 +233,7 @@ header, [data-testid="stHeader"] {background: transparent !important;}
 </style>
 """, unsafe_allow_html=True)
 
-# ================= رأس الصفحة =================
+# ================= 4) رأس الصفحة =================
 st.markdown("""
 <div class="ucl-banner">
     <div class="ucl-badge">⭐ ZITAN • UEFA CHAMPIONS LEAGUE ANALYTICS</div>
@@ -238,7 +242,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# ================= إعدادات API =================
+# ================= 5) إعدادات API والبيانات =================
 HEADERS = {"X-Auth-Token": FOOTBALL_DATA_TOKEN}
 BASE_URL = "https://api.football-data.org/v4"
 
@@ -253,7 +257,6 @@ COMPETITIONS = {
     "PPL": "برتغالي PL"
 }
 
-# ================= جلب الإحصائيات الحقيقية من CSV =================
 BASE_CSV = "https://www.football-data.co.uk/mmz4281"
 SEASONS = ["2627", "2526", "2425"]
 CSV_LEAGUES = {
@@ -277,7 +280,7 @@ ALIASES = {
     "bayern": "Bayern Munich", "bayern munich": "Bayern Munich", "bayern münchen": "Bayern Munich",
     "dortmund": "Dortmund", "borussia dortmund": "Dortmund",
     "leverkusen": "Leverkusen", "bayer leverkusen": "Leverkusen",
-    "m'gladbach": "M'gladbach", "borussia m'gladbach": "M'gladbach",
+    "m'gladbach": "M'gladbach", "borussia m'gladbach": "M'Gladbach",
     "atleti": "Ath Madrid", "atletico": "Ath Madrid", "atletico madrid": "Ath Madrid", "ath madrid": "Ath Madrid", "atlético madrid": "Ath Madrid",
     "athletic": "Ath Bilbao", "athletic bilbao": "Ath Bilbao", "ath bilbao": "Ath Bilbao",
     "sociedad": "Sociedad", "real sociedad": "Sociedad",
@@ -357,7 +360,6 @@ def lookup_team_stats(team_name, stats):
                     return sv
     return None
 
-# ================= جلب المباريات + تعمير الإحصائيات =================
 @st.cache_data(ttl=1800)
 def fetch_upcoming_matches():
     rows = []
@@ -381,11 +383,10 @@ def fetch_upcoming_matches():
                 h_stats = lookup_team_stats(home, csv_stats)
                 a_stats = lookup_team_stats(away, csv_stats)
 
-                # إذا كانت المباراة في دوري أبطال أوروبا وما لقيناش فريق، نستعملو معدلات أبطال أوروبا الافتراضية
                 is_cl = (code == "CL")
                 def_g = 1.65 if is_cl else 1.35
                 def_c = 5.3 if is_cl else 4.8
-                def_k = 2.1 if is_cl else 2.1
+                def_k = 2.1
                 def_s = 5.0 if is_cl else 4.5
 
                 h_gf = h_stats["gf"] if h_stats else def_g
@@ -421,7 +422,7 @@ def fetch_upcoming_matches():
             continue
     return pd.DataFrame(rows)
 
-# ================= زر الجلب =================
+# ================= 6) زر الجلب =================
 _, col_btn, _ = st.columns([1, 2, 1])
 with col_btn:
     if st.button("🔄 جلب المباريات + الإحصائيات الحقيقية أوتوماتيكياً", use_container_width=True):
@@ -433,7 +434,6 @@ with col_btn:
             else:
                 st.warning("⚠️ ما جبناش مباريات حالياً، تأكد من المفتاح أو جرب من بعد.")
 
-# ================= البيانات الافتراضية =================
 if "matches_df" not in st.session_state:
     st.session_state["matches_df"] = pd.DataFrame({
         "التاريخ": ["2026-12-20 21:00", "2026-12-20 21:00", "2026-12-21 21:00"],
@@ -450,7 +450,7 @@ if "matches_df" not in st.session_state:
         "كروت_2": [2.2, 1.9, 2.1]
     })
 
-# ================= الفلاتر =================
+# ================= 7) الفلاتر =================
 st.markdown('<div class="section-header">🔎 1. فلترة المباريات واختيار الدوريات</div>', unsafe_allow_html=True)
 
 full_df = st.session_state["matches_df"]
@@ -458,13 +458,9 @@ all_leagues = sorted(full_df["الدوري"].dropna().unique().tolist())
 
 f_col1, f_col2 = st.columns([2, 2])
 with f_col1:
-    selected_leagues = st.multiselect(
-        "🏆 اختر الدوري / الدوريات:",
-        options=all_leagues,
-        default=all_leagues
-    )
+    selected_leagues = st.multiselect("🏆 اختر الدوري / الدوريات:", options=all_leagues, default=all_leagues, key="league_filter")
 with f_col2:
-    search_team = st.text_input("🔍 بحث عن فريق (اختياري):", value="")
+    search_team = st.text_input("🔍 بحث عن فريق (اختياري):", value="", key="search_team_input")
 
 filtered_df = full_df[full_df["الدوري"].isin(selected_leagues)] if selected_leagues else full_df.iloc[0:0]
 if search_team.strip():
@@ -474,7 +470,7 @@ if search_team.strip():
         filtered_df["الفريق_2"].str.lower().str.contains(q, na=False)
     ]
 
-# ================= جدول الإدخال =================
+# ================= 8) جدول الإدخال =================
 st.markdown('<div class="section-header">📝 2. إدخال وتعديل بيانات المباريات</div>', unsafe_allow_html=True)
 
 edited_df = st.data_editor(
@@ -495,14 +491,14 @@ edited_df = st.data_editor(
         "ركنيات_2": st.column_config.NumberColumn("🚩 ركنيات 2", min_value=0.0, max_value=15.0, step=0.1),
         "كروت_1": st.column_config.NumberColumn("🟨 كروت 1", min_value=0.0, max_value=10.0, step=0.1),
         "كروت_2": st.column_config.NumberColumn("🟨 كروت 2", min_value=0.0, max_value=10.0, step=0.1),
-    }
+    },
+    key="matches_editor"
 )
 
-# حفظ التعديلات فـ session_state باش ما تضيعش ملي تبدل الفلتر
 if not edited_df.empty and len(edited_df) == len(filtered_df):
     st.session_state["matches_df"].loc[edited_df.index, edited_df.columns] = edited_df
 
-# ================= الحسابات =================
+# ================= 9) الحسابات =================
 def poisson(k, lam):
     return (lam**k) * math.exp(-lam) / math.factorial(k)
 
@@ -573,7 +569,7 @@ if edited_df.empty:
 else:
     res = pd.concat([edited_df, edited_df.apply(analyze, axis=1)], axis=1)
 
-# ================= بطاقات KPI =================
+# ================= 10) ملخص KPI =================
 total_matches = len(edited_df)
 total_leagues = edited_df["الدوري"].nunique() if total_matches > 0 else 0
 total_goals = (edited_df["أهداف_1"].fillna(0) + edited_df["أهداف_2"].fillna(0)).sum() if total_matches > 0 else 0
@@ -601,63 +597,11 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-# ================= جدول التوقعات المزين =================
+# ================= 11) جدول التوقعات (محمي بكلمة السر) =================
 st.markdown('<div class="section-header">🎯 4. التوقعات الاحترافية الكاملة</div>', unsafe_allow_html=True)
 
-ADMIN_PASSWORD = "ZITANKING"
-
-with st.sidebar:
-    st.markdown("### 🔐 دخول الإحصائيات الخاصة")
-    admin_pass = st.text_input("كلمة السر:", type="password", key="admin_password_input")
-    is_admin = (admin_pass == ADMIN_PASSWORD)
-    if is_admin:
-        st.success("✅ مرحبا أيها المدير!")
-    else:
-        st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
 if not res.empty and is_admin:
     cols_to_show = [
         "الدوري", "الفريق_1", "الفريق_2", "التوقع", "النتيجة الدقيقة",
         "أفضل 3 نتائج", "+1.5 هدف", "+2.5 هدف", "يسجلان",
-        "ركنيات", "ركنيات +9.5", "كروت", "كروت +3.5", "تسديدات", "تسديدات +9.5"
-    ]
-
-    html = '<div class="ucl-table-wrap"><table class="ucl-table"><thead><tr>'
-    for c in cols_to_show:
-        if c in res.columns:
-            html += f"<th>{c}</th>"
-    html += "</tr></thead><tbody>"
-
-    for _, r in res.iterrows():
-        html += "<tr>"
-        for c in cols_to_show:
-            if c in res.columns:
-                val = r[c]
-                cls = ""
-                if c == "التوقع":
-                    cls = "badge-win" if "فوز" in str(val) else "badge-draw"
-                elif c == "النتيجة الدقيقة":
-                    cls = "badge-score"
-                html += f'<td class="{cls}">{val}</td>'
-        html += "</tr>"
-    html += "</tbody></table></div>"
-    st.markdown(html, unsafe_allow_html=True)
-
-    # ================= تحميل Excel =================
-    buffer = io.BytesIO()
-    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
-        res.to_excel(writer, index=False, sheet_name="التوقعات")
-
-    st.download_button(
-        label="⬇️ تحميل جميع النتائج (Excel)",
-        data=buffer.getvalue(),
-        file_name="توقعات_Zitan_UCL.xlsx",
-        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        use_container_width=True
-    )
-elif not res.empty and not is_admin:
-    st.warning("🔒 الإحصائيات الكاملة متاحة فقط للمدير. أدخل كلمة السر من الشريط الجانبي.")
-st.markdown("""
-<div class="footer-pro">
-    ⭐ ZITAN UCL ANALYTICS | محرك التحليل الإحصائي Poisson Distribution | جميع الحقوق محفوظة
-</div>
-""", unsafe_allow_html=True)
+        "ركنيات
