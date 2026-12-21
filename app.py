@@ -4,8 +4,9 @@ import math
 import io
 import requests
 import time
+from datetime import datetime
 
-# ================= 1) إعدادات الصفحة (أول أمر) =================
+# ================= 1) إعدادات الصفحة =================
 st.set_page_config(
     page_title="⚽ UCL PRO - Zitanov Analytics",
     page_icon="⭐",
@@ -17,7 +18,7 @@ st.set_page_config(
 FOOTBALL_DATA_TOKEN = st.secrets["FOOTBALL_DATA_TOKEN"]
 
 # كلمة سر الإحصائيات الخاصة
-ADMIN_PASSWORD = "ZITANKING"
+ADMIN_PASSWORD = "ZITAN2026"
 
 # ================= 2) الشريط الجانبي (Login) =================
 with st.sidebar:
@@ -47,10 +48,12 @@ html, body {
         linear-gradient(145deg, #020614 0%, #040b1c 45%, #07142e 100%);
     color: #f1f5f9;
 }
+
 .stApp p, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp span, .stApp label {
     direction: rtl;
     text-align: right;
 }
+
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #040b1c; }
 ::-webkit-scrollbar-thumb { background: #00d2ff; border-radius: 4px; }
@@ -244,7 +247,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# ================= 5) إعدادات API والبيانات =================
+
 HEADERS = {"X-Auth-Token": FOOTBALL_DATA_TOKEN}
 BASE_URL = "https://api.football-data.org/v4"
 
@@ -424,7 +427,7 @@ def fetch_upcoming_matches():
             continue
     return pd.DataFrame(rows)
 
-# ================= 6) زر الجلب =================
+
 _, col_btn, _ = st.columns([1, 2, 1])
 with col_btn:
     if st.button("🔄 جلب المباريات + الإحصائيات الحقيقية أوتوماتيكياً", use_container_width=True):
@@ -458,11 +461,13 @@ st.markdown('<div class="section-header">🔎 1. فلترة المباريات �
 full_df = st.session_state["matches_df"]
 all_leagues = sorted(full_df["الدوري"].dropna().unique().tolist())
 
-f_col1, f_col2 = st.columns([2, 2])
+f_col1, f_col2, f_col3 = st.columns([2, 2, 1])
 with f_col1:
     selected_leagues = st.multiselect("🏆 اختر الدوري / الدوريات:", options=all_leagues, default=all_leagues, key="league_filter")
 with f_col2:
     search_team = st.text_input("🔍 بحث عن فريق (اختياري):", value="", key="search_team_input")
+with f_col3:
+    date_filter = st.date_input("📅 التاريخ:", value=None, key="date_filter")
 
 filtered_df = full_df[full_df["الدوري"].isin(selected_leagues)] if selected_leagues else full_df.iloc[0:0]
 if search_team.strip():
@@ -471,6 +476,9 @@ if search_team.strip():
         filtered_df["الفريق_1"].str.lower().str.contains(q, na=False) |
         filtered_df["الفريق_2"].str.lower().str.contains(q, na=False)
     ]
+if date_filter is not None:
+    date_str_filter = date_filter.strftime("%Y-%m-%d")
+    filtered_df = filtered_df[filtered_df["التاريخ"].str.startswith(date_str_filter, na=False)]
 
 # ================= 8) جدول الإدخال =================
 st.markdown('<div class="section-header">📝 2. إدخال وتعديل بيانات المباريات</div>', unsafe_allow_html=True)
@@ -566,7 +574,7 @@ def analyze(row):
     })
 
 if edited_df.empty:
-    st.info("ℹ️ ما كاينش مباريات مطابقة للفلاتر الحالية. بدّل الدوري ولا مسح البحث.")
+    st.info("ℹ️ ما كاينش مباريات مطابقة للفلاتر الحالية. بدّل الدوري ولا التاريخ ولا مسح البحث.")
     res = pd.DataFrame()
 else:
     res = pd.concat([edited_df, edited_df.apply(analyze, axis=1)], axis=1)
@@ -592,26 +600,16 @@ st.markdown(f"""
         <div class="kpi-label">🥅 مجموع الأهداف المتوقعة</div>
         <div class="kpi-value">{total_goals:.1f}</div>
     </div>
-    <div class="kpi-card kpi-silver">
-        <div class="kpi-label">📈 متوسط الأهداف / مباراة</div>
-        <div class="kpi-value">{avg_goals:.2f}</div>
-    </div>
-</div>
-""", unsafe_allow_html=True)
+    <div class="kpi-card kpi-silver
 
-# ================= 11) جدول التوقعات (محمي بكلمة السر) =================
+    # ================= 11) جدول التوقعات (محمي بكلمة السر) =================
 st.markdown('<div class="section-header">🎯 4. التوقعات الاحترافية الكاملة</div>', unsafe_allow_html=True)
 
 if not res.empty and is_admin:
     cols_to_show = [
         "الدوري", "الفريق_1", "الفريق_2", "التوقع", "النتيجة الدقيقة",
         "أفضل 3 نتائج", "+1.5 هدف", "+2.5 هدف", "يسجلان",
-        "ركنيات",
-        "ركنيات +9.5",
-        "كروت",
-        "كروت +3.5",
-        "تسديدات",
-        "تسديدات +9.5"
+        "ركنيات", "ركنيات +9.5", "كروت", "كروت +3.5", "تسديدات", "تسديدات +9.5"
     ]
 
     html = '<div class="ucl-table-wrap"><table class="ucl-table"><thead><tr>'
