@@ -24,7 +24,7 @@ ADMIN_PASSWORD = "ZITAN2026"
 with st.sidebar:
   st.markdown("---")
   st.markdown("📱 **واتساب:** [0619892740](https://wa.me/212619892740)")
-    st.markdown("### 🔐 دخول الإحصائيات الخاصة")
+  st.markdown("### 🔐 دخول الإحصائيات الخاصة")
     admin_pass = st.text_input("كلمة السر:", type="password", key="admin_pass_input")
     is_admin = (admin_pass == ADMIN_PASSWORD)
     if is_admin:
