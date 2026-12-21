@@ -608,7 +608,7 @@ ADMIN_PASSWORD = "ZITANKING"
 
 with st.sidebar:
     st.markdown("### 🔐 دخول الإحصائيات الخاصة")
-    admin_pass = st.text_input("كلمة السر:", type="password")
+    admin_pass = st.text_input("كلمة السر:", type="password", key="admin_password_input")
     is_admin = (admin_pass == ADMIN_PASSWORD)
     if is_admin:
         st.success("✅ مرحبا أيها المدير!")
