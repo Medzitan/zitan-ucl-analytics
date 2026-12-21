@@ -28,8 +28,10 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
-html, body, [class*="css"] {
+html, body {
     font-family: 'Cairo', sans-serif !important;
+}
+.stApp {
     direction: rtl;
 }
 
