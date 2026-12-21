@@ -26,11 +26,11 @@ with st.sidebar:
   st.markdown("📱 **واتساب:** [0619892740](https://wa.me/212619892740)")
   st.markdown("### 🔐 دخول الإحصائيات الخاصة")
   admin_pass = st.text_input("كلمة السر:", type="password", key="admin_pass_input")
-    is_admin = (admin_pass == ADMIN_PASSWORD)
-    if is_admin:
-        st.success("✅ مرحبا أيها المدير!")
-    else:
-        st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
+  is_admin = (admin_pass == ADMIN_PASSWORD)
+  if is_admin:
+  st.success("✅ مرحبا أيها المدير!")
+  else:
+  st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
 
 # ================= 3) تصميم CSS =================
 st.markdown("""
