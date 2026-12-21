@@ -39,7 +39,6 @@ html, body {
 }
 
 .stApp {
-    direction: rtl;
     overflow-x: hidden;
     background:
         radial-gradient(circle at 15% 10%, rgba(0, 210, 255, 0.16), transparent 35%),
@@ -48,7 +47,10 @@ html, body {
         linear-gradient(145deg, #020614 0%, #040b1c 45%, #07142e 100%);
     color: #f1f5f9;
 }
-
+.stApp p, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp span, .stApp label {
+    direction: rtl;
+    text-align: right;
+}
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #040b1c; }
 ::-webkit-scrollbar-thumb { background: #00d2ff; border-radius: 4px; }
