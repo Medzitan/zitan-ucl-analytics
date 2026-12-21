@@ -605,6 +605,7 @@ st.markdown(f"""
 st.markdown('<div class="section-header">🎯 4. التوقعات الاحترافية الكاملة</div>', unsafe_allow_html=True)
 
 ADMIN_PASSWORD = "ZITANKING"
+
 with st.sidebar:
     st.markdown("### 🔐 دخول الإحصائيات الخاصة")
     admin_pass = st.text_input("كلمة السر:", type="password")
@@ -653,7 +654,8 @@ if not res.empty and is_admin:
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         use_container_width=True
     )
-
+elif not res.empty and not is_admin:
+    st.warning("🔒 الإحصائيات الكاملة متاحة فقط للمدير. أدخل كلمة السر من الشريط الجانبي.")
 st.markdown("""
 <div class="footer-pro">
     ⭐ ZITAN UCL ANALYTICS | محرك التحليل الإحصائي Poisson Distribution | جميع الحقوق محفوظة
