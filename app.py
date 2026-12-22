@@ -253,7 +253,7 @@ header, [data-testid="stHeader"] {background: transparent !important;}
 st.markdown("""
 <div class="ucl-banner">
     <div class="ucl-badge">⭐ ZIZO • UEFA CHAMPIONS LEAGUE ANALYTICS</div>
-    <h1>⚽ منصة لتوقعات كرة القدم</h1>
+    <h1>          ⚽ منصة لتوقعات كرة القدم</h1>
     <p>تحليل إحصائي متقدم • جلب تلقائي للإحصائيات • النتائج الدقيقة • الركنيات • الكروت</p>
 </div>
 """, unsafe_allow_html=True)
