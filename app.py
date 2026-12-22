@@ -252,8 +252,8 @@ header, [data-testid="stHeader"] {background: transparent !important;}
 # ================= 4) رأس الصفحة =================
 st.markdown("""
 <div class="ucl-banner">
-    <div class="ucl-badge">⭐ ZITAN • UEFA CHAMPIONS LEAGUE ANALYTICS</div>
-    <h1>⚽ منصة Zitan لتوقعات كرة القدم</h1>
+    <div class="ucl-badge">⭐ ZIZO • UEFA CHAMPIONS LEAGUE ANALYTICS</div>
+    <h1>⚽ منصة لتوقعات كرة القدم</h1>
     <p>تحليل إحصائي متقدم • جلب تلقائي للإحصائيات • النتائج الدقيقة • الركنيات • الكروت</p>
 </div>
 """, unsafe_allow_html=True)
@@ -656,7 +656,7 @@ if not res.empty and is_admin:
     st.download_button(
         label="⬇️ تحميل جميع النتائج (Excel)",
         data=buffer.getvalue(),
-        file_name="توقعات_Zitan_UCL.xlsx",
+        file_name="توقعات_ZiZO_UCL.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         use_container_width=True
     )
