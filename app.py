@@ -22,15 +22,24 @@ ADMIN_PASSWORD = "ZITAN2026"
 
 # ================= 2) الشريط الجانبي (Login) =================
 with st.sidebar:
-  st.markdown("---")
-  st.markdown("📱 **واتساب:** [0619892740](https://wa.me/212619892740)")
-  st.markdown("### 🔐 دخول الإحصائيات الخاصة")
-  admin_pass = st.text_input("كلمة السر:", type="password", key="admin_pass_input")
-  is_admin = (admin_pass == ADMIN_PASSWORD)
-  if is_admin:
-      st.success("✅ مرحبا أيها المدير!")
-  else:
-      st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
+    st.markdown("---")
+    st.markdown("📱 **واتساب:** [0619892740](https://wa.me/212619892740)")
+    st.markdown("### 🔐 دخول الإحصائيات الخاصة")
+    with st.form("login_form"):
+        admin_pass = st.text_input("كلمة السر:", type="password", key="admin_pass_input")
+        submitted = st.form_submit_button("🔓 دخول للإحصائيات", use_container_width=True)
+    if "is_admin" not in st.session_state:
+        st.session_state["is_admin"] = False
+    if submitted:
+        if admin_pass.strip() == ADMIN_PASSWORD:
+            st.session_state["is_admin"] = True
+        else:
+            st.session_state["is_admin"] = False
+    is_admin = st.session_state["is_admin"]
+    if is_admin:
+        st.success("✅ مرحبا أيها المدير! الإحصائيات مفتوحة")
+    else:
+        st.info("ℹ️ الإحصائيات المتقدمة محمية بكلمة سر.")
 
 # ================= 3) تصميم CSS =================
 st.markdown("""
