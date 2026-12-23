@@ -18,7 +18,7 @@ st.set_page_config(
 FOOTBALL_DATA_TOKEN = st.secrets["FOOTBALL_DATA_TOKEN"]
 
 # كلمة سر الإحصائيات الخاصة
-ADMIN_PASSWORD = "ZITAN2026"
+ADMIN_PASSWORD = "anajite"
 
 # ================= 2) الشريط الجانبي (Login) =================
 with st.sidebar:
